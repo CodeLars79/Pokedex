@@ -1,0 +1,241 @@
+.page {
+  padding: 40px 0 80px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 80px;
+}
+
+.title {
+  font-family: var(--font-brand);
+  font-size: 28px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.typeCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.typeCardBg {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--type-color) 15%, var(--bg-card));
+  transition: opacity var(--transition-fast);
+}
+
+.typeCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--type-color);
+}
+
+.typeCard:hover .typeCardBg {
+  background: color-mix(in srgb, var(--type-color) 25%, var(--bg-card));
+}
+
+.typeCard > * {
+  position: relative;
+}
+
+.typeArrow {
+  font-size: 18px;
+  color: var(--type-color);
+  font-weight: 700;
+  transition: transform var(--transition-fast);
+}
+
+.typeCard:hover .typeArrow {
+  transform: translateX(4px);
+}
+
+/* Type Hero */
+.typeHero {
+  position: relative;
+  padding: 48px 0;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.typeHeroBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--type-color) 30%, var(--bg-primary)),
+    var(--bg-primary)
+  );
+}
+
+.typeHero > .container {
+  position: relative;
+}
+
+.back {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  transition: color var(--transition-fast);
+}
+
+.back:hover { color: var(--text-primary); }
+
+.typeHeroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.typeTitle {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.typeMeta {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.sectionTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+/* Relations */
+.relations {
+  margin-bottom: 48px;
+}
+
+.relGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.relation {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.relationTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.relationTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.none {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Pokemon grid */
+.pokemonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.miniCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.miniCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--type-color, var(--pokeball-red));
+}
+
+.miniImg {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.miniId {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.miniName {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+.showMore {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.showMoreBtn {
+  padding: 10px 28px;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.showMoreBtn:hover {
+  border-color: var(--pokeball-red);
+  color: var(--pokeball-red);
+  background: rgba(227, 53, 13, 0.05);
+}

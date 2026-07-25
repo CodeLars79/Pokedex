@@ -1,0 +1,65 @@
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #FEE2E2;
+  color: #EF4444;
+  transform: scale(1.1);
+}
+
+.btn.active {
+  background: #FEE2E2;
+  color: #EF4444;
+}
+
+.btn.active:hover {
+  background: #FECACA;
+}
+
+.sm {
+  width: 28px;
+  height: 28px;
+}
+
+.sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.md {
+  width: 36px;
+  height: 36px;
+}
+
+.md svg {
+  width: 18px;
+  height: 18px;
+}
+
+.lg {
+  width: 44px;
+  height: 44px;
+}
+
+.lg svg {
+  width: 22px;
+  height: 22px;
+}
+
+[data-theme="dark"] .btn {
+  background: var(--bg-secondary);
+}
+
+[data-theme="dark"] .btn:hover,
+[data-theme="dark"] .btn.active {
+  background: rgba(239, 68, 68, 0.2);
+}

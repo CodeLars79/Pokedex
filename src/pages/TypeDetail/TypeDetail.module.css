@@ -1,0 +1,39 @@
+
+.page { min-height: calc(100vh - var(--nav-height)); animation: fadeIn 0.4s ease; }
+.hero { padding: var(--space-3xl) 0; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.8); font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-md); }
+.back:hover { color: white; }
+.title { font-size: 3rem; color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.count { color: rgba(255,255,255,0.8); font-weight: 600; }
+.content { padding: var(--space-3xl) var(--space-lg); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-bottom: var(--space-3xl); }
+.card { background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: var(--space-xl); }
+.cardTitle { font-size: 1.3rem; color: var(--text-primary); margin-bottom: var(--space-lg); }
+.section { margin-bottom: var(--space-lg); }
+.section h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700; margin-bottom: var(--space-sm); font-family: var(--font-body); }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.none { color: var(--text-muted); font-size: 0.85rem; }
+.pokemonSection { }
+.sectionTitle { font-size: 1.5rem; color: var(--text-primary); margin-bottom: var(--space-xl); }
+.pokemonGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: var(--space-md); }
+.pokeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+.pokeCard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pokeCard img { width: 64px; height: 64px; object-fit: contain; }
+.more { color: var(--text-muted); font-size: 0.9rem; margin-top: var(--space-lg); }
+.more a { color: var(--poke-blue); }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }

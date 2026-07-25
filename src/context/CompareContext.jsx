@@ -1,0 +1,26 @@
+import { createContext, useContext, useState } from 'react';
+
+const CompareContext = createContext();
+
+export function CompareProvider({ children }) {
+  const [compareList, setCompareList] = useState([]);
+
+  const addToCompare = (pokemon) => {
+    setCompareList(prev => {
+      if (prev.find(p => p.id === pokemon.id)) return prev;
+      return [...prev, pokemon].slice(0, 2);
+    });
+  };
+
+  const removeFromCompare = (id) => setCompareList(prev => prev.filter(p => p.id !== id));
+  const clearCompare = () => setCompareList([]);
+  const isInCompare = (id) => compareList.some(p => p.id === id);
+
+  return (
+    <CompareContext.Provider value={{ compareList, addToCompare, removeFromCompare, clearCompare, isInCompare }}>
+      {children}
+    </CompareContext.Provider>
+  );
+}
+
+export function useCompare() { return useContext(CompareContext); }

@@ -1,0 +1,32 @@
+
+.page { padding: var(--space-3xl) 0; animation: fadeIn 0.4s ease; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--poke-blue); font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-xl); }
+.header { margin-bottom: var(--space-xl); }
+.title { font-size: 2.5rem; color: var(--text-primary); }
+.gen { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: capitalize; }
+.infoGrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); margin-bottom: var(--space-3xl); }
+.infoCard { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-xl); }
+.infoCard h3 { font-size: 1.1rem; color: var(--text-primary); margin-bottom: var(--space-lg); }
+.locationList { display: flex; flex-direction: column; gap: var(--space-sm); }
+.locationList li { font-size: 0.875rem; color: var(--text-secondary); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--border-color); text-transform: capitalize; }
+.sectionTitle { font-size: 1.5rem; color: var(--text-primary); margin-bottom: var(--space-xl); }
+.pokemonGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: var(--space-md); }
+.pokeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+.pokeCard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pokeCard img { width: 60px; height: 60px; object-fit: contain; }
+@media (max-width: 768px) { .infoGrid { grid-template-columns: 1fr; } }

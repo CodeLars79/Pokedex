@@ -1,0 +1,19 @@
+.btn {
+  border: none;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  border: 1px solid var(--border-color);
+}
+.btn:hover { transform: scale(1.15); box-shadow: var(--shadow-md); }
+.active { background: #fff0f0; border-color: #ffaaaa; }
+.sm { width: 28px; height: 28px; font-size: 0.8rem; }
+.lg { width: 44px; height: 44px; font-size: 1.3rem; }

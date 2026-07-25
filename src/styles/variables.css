@@ -1,0 +1,70 @@
+:root {
+  /* Pokémon Brand Colors */
+  --poke-red: #E3350D;
+  --poke-red-dark: #B52A0A;
+  --poke-yellow: #FFCB05;
+  --poke-yellow-dark: #D4A800;
+  --poke-blue: #3B4CCA;
+  --poke-navy: #1D2951;
+  --poke-white: #FFFFFF;
+
+  /* Light Theme */
+  --bg-primary: #F8F9FF;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #EEF0FF;
+  --bg-card: #FFFFFF;
+  --bg-nav: rgba(255,255,255,0.95);
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4A6A;
+  --text-muted: #8888AA;
+  --border-color: #E2E4F0;
+  --shadow-sm: 0 2px 8px rgba(61,72,204,0.08);
+  --shadow-md: 0 4px 20px rgba(61,72,204,0.12);
+  --shadow-lg: 0 8px 40px rgba(61,72,204,0.16);
+  --shadow-hover: 0 12px 48px rgba(61,72,204,0.22);
+
+  /* Typography */
+  --font-display: 'Righteous', cursive;
+  --font-body: 'Nunito', sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Nav height */
+  --nav-height: 70px;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0D0F1A;
+  --bg-secondary: #141627;
+  --bg-tertiary: #1A1D35;
+  --bg-card: #181B30;
+  --bg-nav: rgba(13,15,26,0.97);
+  --text-primary: #F0F2FF;
+  --text-secondary: #A8AACC;
+  --text-muted: #5A5C80;
+  --border-color: #252840;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --shadow-hover: 0 12px 48px rgba(0,0,0,0.6);
+}

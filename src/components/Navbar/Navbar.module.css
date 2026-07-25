@@ -1,0 +1,242 @@
+/* ── Header shell ────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: var(--bg-nav);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.header.scrolled {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Inner nav row ───────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  width: 100%;
+}
+
+/* ── Logo ────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logoImg {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(227,53,13,0.35));
+  transition: transform var(--transition-fast);
+}
+.logo:hover .logoImg { transform: rotate(20deg) scale(1.1); }
+.logoText {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+/* ── Desktop nav links ───────────────────────────────── */
+.desktopLinks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.link {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), background var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.link:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+.link.active { color: var(--poke-red); background: rgba(227,53,13,0.08); font-weight: 700; }
+
+/* ── Favorites badge ─────────────────────────────────── */
+.badge {
+  background: var(--poke-red);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* ── Actions row (right side) ────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.searchExpanded { width: 280px; }
+
+/* ── Icon buttons ────────────────────────────────────── */
+.iconBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--text-primary);
+}
+.iconBtn:hover { background: var(--poke-red); color: white; border-color: var(--poke-red); }
+
+/* ── Hamburger button ────────────────────────────────── */
+.menuBtn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  flex-shrink: 0;
+}
+.menuBtn:hover { background: var(--bg-secondary); }
+.menuBtn span {
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  display: block;
+  transform-origin: center;
+}
+/* Animate to X */
+.menuOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menuOpen span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menuOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Backdrop ────────────────────────────────────────── */
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 149;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.backdropVisible { opacity: 1; }
+
+/* ── Mobile drawer ───────────────────────────────────── */
+.drawer {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  z-index: 150;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  flex-direction: column;
+  padding: var(--space-lg) var(--space-xl) var(--space-xl);
+  gap: var(--space-md);
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), opacity 0.28s ease;
+  pointer-events: none;
+  overflow-y: auto;
+  max-height: calc(100dvh - var(--nav-height));
+}
+.drawerOpen {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+.drawerSearch {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--border-color);
+}
+.drawerLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drawerLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.drawerLink:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+.drawerLink.active { color: var(--poke-red); background: rgba(227,53,13,0.08); font-weight: 700; }
+
+.drawerFooter {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-color);
+}
+.themeToggle {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+.themeToggle:hover { background: var(--bg-secondary); }
+
+/* ── Responsive breakpoints ──────────────────────────── */
+@media (max-width: 960px) {
+  .menuBtn { display: flex; }
+  .desktopLinks { display: none; }
+  /* Hide desktop search & theme toggle — they live in the drawer */
+  .iconBtn:not(:last-of-type) { display: none; }
+  .backdrop { display: block; }
+  .drawer { display: flex; }
+  .searchExpanded { display: none; }
+}
+
+@media (max-width: 480px) {
+  .logoText { display: none; }
+}

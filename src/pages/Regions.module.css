@@ -1,0 +1,213 @@
+.page {
+  padding: 40px 0 80px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 80px;
+}
+
+.title {
+  font-family: var(--font-brand);
+  font-size: 28px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 180px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition);
+  display: flex;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--region-color);
+}
+
+.cardBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--region-color) 30%, var(--bg-card)),
+    var(--bg-card)
+  );
+  transition: all var(--transition-fast);
+}
+
+.card:hover .cardBg {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--region-color) 45%, var(--bg-card)),
+    var(--bg-card)
+  );
+}
+
+.cardContent {
+  position: relative;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.regionName {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.regionGen {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--region-color);
+}
+
+.regionDesc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex: 1;
+  margin-top: 4px;
+}
+
+.explore {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--region-color);
+  margin-top: 8px;
+  transition: transform var(--transition-fast);
+  display: inline-block;
+}
+
+.card:hover .explore {
+  transform: translateX(4px);
+}
+
+/* Detail */
+.regionHero {
+  position: relative;
+  padding: 60px 0;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--region-color) 35%, var(--bg-primary)),
+    var(--bg-primary)
+  );
+}
+
+.regionHero > .container {
+  position: relative;
+}
+
+.back {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  transition: color var(--transition-fast);
+}
+
+.back:hover { color: var(--text-primary); }
+
+.heroTitle {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.heroGen {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--region-color);
+  background: color-mix(in srgb, var(--region-color) 15%, transparent);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+}
+
+.heroDesc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.section {}
+
+.sectionTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.locationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.location {
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.dexList, .gameList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dex, .game {
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}

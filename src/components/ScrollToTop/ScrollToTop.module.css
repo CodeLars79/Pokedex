@@ -1,0 +1,22 @@
+.btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--poke-red);
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--poke-red-dark); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+@media (max-width: 768px) { .btn { bottom: 20px; right: 20px; } }

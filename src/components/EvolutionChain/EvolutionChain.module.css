@@ -1,0 +1,28 @@
+
+.chain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.stageWrap { display: flex; align-items: center; gap: var(--space-sm); }
+.arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.arrowIcon { font-size: 1.4rem; color: var(--text-muted); }
+.evoDetail { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; text-align: center; }
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  min-width: 90px;
+}
+.stage:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--poke-blue); }
+.img { width: 72px; height: 72px; object-fit: contain; }
+.name { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); text-align: center; }

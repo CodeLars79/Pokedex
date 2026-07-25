@@ -1,0 +1,21 @@
+
+.page { padding: var(--space-3xl) 0; animation: fadeIn 0.4s ease; }
+.title { font-size: 2.5rem; color: var(--text-primary); margin-bottom: var(--space-sm); }
+.subtitle { color: var(--text-muted); margin-bottom: var(--space-2xl); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-lg); }
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--poke-blue); }
+.emoji { font-size: 3rem; flex-shrink: 0; }
+.regionName { font-family: var(--font-display); font-size: 1.4rem; color: var(--text-primary); margin-bottom: 4px; }
+.gen { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: var(--space-sm); }
+.desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; }

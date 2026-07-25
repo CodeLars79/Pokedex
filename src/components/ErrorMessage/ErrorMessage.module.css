@@ -1,0 +1,39 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3xl);
+  text-align: center;
+  gap: var(--space-md);
+}
+.pokeball {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--poke-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  font-weight: 900;
+}
+.title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+.message {
+  color: var(--text-secondary);
+  max-width: 400px;
+}
+.retryBtn {
+  padding: 10px 28px;
+  background: var(--poke-red);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.retryBtn:hover { background: var(--poke-red-dark); transform: scale(1.03); }

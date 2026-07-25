@@ -1,0 +1,34 @@
+
+.page { padding: var(--space-3xl) 0; animation: fadeIn 0.4s ease; }
+.title { font-size: 2.5rem; color: var(--text-primary); margin-bottom: var(--space-sm); }
+.subtitle { color: var(--text-muted); margin-bottom: var(--space-xl); }
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  margin-bottom: var(--space-xl);
+  transition: border-color var(--transition-fast);
+}
+.search:focus { border-color: var(--poke-blue); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); }
+.card {
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--poke-blue); }
+.abilityName { font-size: 1rem; font-family: var(--font-display); color: var(--text-primary); }
+.abilityDesc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; flex: 1; }
+.pokemonCount { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }

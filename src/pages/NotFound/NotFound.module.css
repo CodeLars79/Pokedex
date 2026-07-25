@@ -1,0 +1,23 @@
+
+.page { min-height: calc(100vh - var(--nav-height)); display: flex; align-items: center; justify-content: center; }
+.content { text-align: center; padding: var(--space-3xl); display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
+.pokeballWrap { margin-bottom: var(--space-md); }
+.pokeball {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  animation: spin 3s linear infinite;
+}
+.pokeballTop { height: 44px; background: var(--poke-red); }
+.pokeballMid { height: 12px; background: var(--border-color); display: flex; align-items: center; justify-content: center; }
+.pokeballMid::after { content: ''; width: 20px; height: 20px; border-radius: 50%; background: var(--bg-primary); border: 4px solid var(--border-color); }
+.pokeballBot { height: 44px; background: var(--bg-secondary); }
+.code { font-size: 6rem; color: var(--poke-red); line-height: 1; }
+.title { font-size: 1.8rem; color: var(--text-primary); }
+.desc { color: var(--text-secondary); max-width: 360px; }
+.actions { display: flex; gap: var(--space-md); }
+.primaryBtn { padding: 12px 28px; background: var(--poke-red); color: white; border-radius: var(--radius-full); font-weight: 700; }
+.secondaryBtn { padding: 12px 28px; border: 2px solid var(--border-color); color: var(--text-primary); border-radius: var(--radius-full); font-weight: 700; }
